@@ -5,3 +5,6 @@ part*/wf/
 part*/decisions/
 part*/events.jsonl
 part*/bench/results/bench-*.json
+__pycache__/
+.venv/
+.pytest_cache/
