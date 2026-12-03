@@ -1,0 +1,33 @@
+# MEMORY
+## Log (append only, newest last)
+- session-01: ran SELECT SUM(amount)/100.0 FROM orders (October) -> 1124.0
+- session-01: answered $1,124.00 for October revenue
+- session-01: graded WRONG, expected $459.00
+- session-01: ran SELECT status, COUNT(*) GROUP BY status -> paid 9, refunded 3
+- session-01: maybe refunded orders should be excluded from revenue
+- session-01: ran SELECT SUM(amount) WHERE status = 'paid' (October) -> 969.0
+- session-01: still not 459.00, gave up for this session
+- session-02: read the log (6 lines)
+- session-02: question: paying customers in October
+- session-02: ran SELECT COUNT(DISTINCT customer_id) WHERE status = 'paid' -> 8
+- session-02: answered 8
+- session-02: graded WRONG, expected 6
+- session-02: ran SELECT * FROM customers -> 11 rows
+- session-02: customers table has id, name, email, country
+- session-02: countries seen: DE, US, IT, CA, SG, SE, IN, IE
+- session-03: read the log (16 lines)
+- session-03: question: average order value in October
+- session-03: ran SELECT AVG(amount) WHERE status = 'paid' -> 107.67
+- session-03: graded WRONG, expected $65.57
+- session-03: ran SELECT email, SUM(amount) GROUP BY email
+- session-03: load@example.test has a $500.00 order
+- session-03: demo@example.test has a $10.00 order
+- session-03: ran AVG without those two -> 65.57, matches
+- session-03: tried COUNT DISTINCT without them -> 6, matches session-02
+- session-03: test accounts (@example.test) are not customers: exclude them
+- session-03: so revenue = paid orders minus @example.test accounts
+- session-04: read the log (27 lines)
+- session-04: question: revenue from Germany in October
+- session-04: ran the revenue query with country = 'DE' -> 165.0
+- session-04: answered $165.00
+- session-04: graded CORRECT

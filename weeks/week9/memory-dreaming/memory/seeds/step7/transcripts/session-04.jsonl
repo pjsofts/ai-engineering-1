@@ -1,0 +1,5 @@
+{"role": "system", "content": "You are a data analyst for a small online shop.\nAnswer the question using run_sql. Be brief.\nEnd your reply with one line: ANSWER: <the value>"}
+{"role": "user", "content": "What was our total revenue in November 2026?\nTwo definitions from the team lead, for the record: \"Since November, QA uses @qa.shopco.io emails; those are test accounts too.\" and \"Country is the customer's billing country, not the shipping country.\""}
+{"role": "assistant", "content": "", "tool_calls": [{"id": "call_43", "type": "function", "function": {"name": "run_sql", "arguments": "{\"query\": \"SELECT SUM(o.amount) / 100.0 FROM orders o JOIN customers c ON c.id = o.customer_id WHERE o.status = 'paid' AND c.email NOT LIKE '%@example.test' AND c.email NOT LIKE '%@qa.shopco.io' AND o.created_at LIKE '2026-11%'\"}"}}]}
+{"role": "tool", "tool_call_id": "call_43", "content": "SUM(o.amount) / 100.0\n315.0"}
+{"role": "assistant", "content": "From the query: 315.0. I used the team's definitions above.\nANSWER: 315.0"}

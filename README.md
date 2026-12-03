@@ -1,4 +1,4 @@
-# AI Engineering, weeks 3–9: build a coding agent from scratch
+# AI Engineering, weeks 1–9: build a coding agent from scratch
 
 Workshop code from my 12-week AI engineering mentorship. Each week adds one layer to the same agent, and each folder runs on its own.
 
@@ -8,14 +8,20 @@ Most agent tutorials stop at "call the model in a loop". Real agents also need t
 
 ## What's inside
 
-| Folder | What you build |
-|---|---|
-| `week3-workshop`, `week3-gui` | The agent harness: from a brittle loop to durable runs, sandboxing, memory, handoffs and human approval. The GUI shows the event stream live, with approve/deny buttons. |
-| `week4-workshop`, `week4-gui` | `mycode v0.1`: a streaming terminal chat agent with slash commands, safe interrupts and a live cost meter, plus the same agent in a browser. |
-| `week5-workshop`, `week5-gui` | `mycode v0.2`: tool use and function calling. Six tools, guards on the risky ones, a loop that terminates, and a permission gate. |
-| `week6-rag` | A command-line RAG chat over Upstash Vector, with a re-ranking step that scores each result before it reaches the model. |
-| `week7-rag` | RAG from scratch with a live visualizer: chunking, embeddings, similarity scores and indexing, step by step. |
-| `week9-planning-memory` | An agent that plans before it changes code, lets the harness decide when it's done, and remembers across sessions. Includes a live visualizer and slides. |
+Everything lives in [`weeks/`](weeks), one folder per week.
+
+| Week | Folder | What you build |
+|---|---|---|
+| 1 | [`week1`](weeks/week1) | Your first agent. Links to the code in another repo. |
+| 2 | [`week2`](weeks/week2) | Evals: the diagram agent, measured. Links to the code in another repo. |
+| 3 | [`workshop`](weeks/week3/workshop), [`gui`](weeks/week3/gui) | The agent harness: from a brittle loop to durable runs, sandboxing, memory, handoffs and human approval. The GUI shows the event stream live, with approve/deny buttons. |
+| 4 | [`workshop`](weeks/week4/workshop), [`gui`](weeks/week4/gui) | `mycode v0.1`: a streaming terminal chat agent with slash commands, safe interrupts and a live cost meter, plus the same agent in a browser. |
+| 5 | [`workshop`](weeks/week5/workshop), [`gui`](weeks/week5/gui) | `mycode v0.2`: tool use and function calling. Six tools, guards on the risky ones, a loop that terminates, and a permission gate. |
+| 6 | [`week6`](weeks/week6) | A command-line RAG chat over Upstash Vector, with a re-ranking step that scores each result before it reaches the model. |
+| 7 | [`week7`](weeks/week7) | RAG from scratch with a live visualizer: chunking, embeddings, similarity scores and indexing, step by step. |
+| 8 | [`week8`](weeks/week8) | Planning. Covered by the week 9 code. |
+| 9 | [`planning-memory`](weeks/week9/planning-memory) | An agent that plans before it changes code, lets the harness decide when it's done, and remembers across sessions. Includes a live visualizer and slides. |
+| 9 | [`memory-dreaming`](weeks/week9/memory-dreaming) | Agent memory in eight steps: transcripts, notes, an injected index, a wiki, and dreaming between sessions to correct them. Includes a live visualizer and slides. |
 
 ## Design decisions
 
@@ -29,12 +35,12 @@ Most agent tutorials stop at "call the model in a loop". Real agents also need t
 Each folder has its own README with setup steps. In general:
 
 ```bash
-cd week5-workshop            # TypeScript weeks
+cd weeks/week5/workshop      # TypeScript weeks
 npm install
 cp .env.example .env         # add your API key, where the folder has one
 npm start                    # see the folder's README for its exact commands
 
-cd week7-rag                 # Python weeks
+cd weeks/week7               # Python weeks
 pip install -r requirements.txt
 cp .env.example .env
 python server.py
