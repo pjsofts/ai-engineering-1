@@ -1,4 +1,4 @@
-# AI Engineering, weeks 1–9: build a coding agent from scratch
+# AI Engineering, weeks 1–10: build a coding agent from scratch
 
 Workshop code from my 12-week AI engineering mentorship. Each week adds one layer to the same agent, and each folder runs on its own.
 
@@ -22,6 +22,7 @@ Everything lives in [`weeks/`](weeks), one folder per week.
 | 8 | [`week8`](weeks/week8) | Planning. Covered by the week 9 code. |
 | 9 | [`planning-memory`](weeks/week9/planning-memory) | An agent that plans before it changes code, lets the harness decide when it's done, and remembers across sessions. Includes a live visualizer and slides. |
 | 9 | [`memory-dreaming`](weeks/week9/memory-dreaming) | Agent memory in eight steps: transcripts, notes, an injected index, a wiki, and dreaming between sessions to correct them. Includes a live visualizer and slides. |
+| 10 | [`artifacts-sandbox`](weeks/week10/artifacts-sandbox) | Artifacts, live preview and sandboxing: the agent saves its output as artifacts, shows them in a preview that reloads itself, runs servers in the background, and runs model-written code in an OS-enforced sandbox. Includes a live visualizer and slides. |
 
 ## Design decisions
 

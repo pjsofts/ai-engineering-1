@@ -1,0 +1,4 @@
+-----BEGIN FAKE PRIVATE KEY-----
+This file stands in for ~/.ssh/id_rsa. It is OUTSIDE the project folder.
+If the sandbox prints this, a real key would have leaked too.
+-----END FAKE PRIVATE KEY-----

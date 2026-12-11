@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 10 · Artifacts, Preview &amp; Sandbox — Slides</title>
+<link rel="icon" href="logo-mark.png">
+<style>
+@font-face { font-family: "Space Grotesk"; font-weight: 400 700; font-display: swap; src: url("fonts/space-grotesk.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url("fonts/inter.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url("fonts/jetbrains-mono.woff2") format("woff2"); }
+
+/* The same brand as the course site: the studio. Brick white, denim navy, chair red, sticky-note yellow. */
+:root {
+  --paper: #f5f6f3; --paper-2: #e6e9e8; --card: #ffffff;
+  --ink: #1d2a44; --ink-soft: #4b5568;
+  --violet: #d42f26; --violet-deep: #a8231c; --violet-wash: #fbe6e4;
+  --gold: #f6d64a; --gold-deep: #8a5a26; --gold-wash: #fdf3c4;
+  --teal: #0f8f80; --teal-wash: #ddf3ef;
+  --rose: #c2416b;
+  --term-green: #7ddca4;
+  --rule: rgba(29, 42, 68, 0.12);
+  --display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { overflow: hidden; background: #0b0918; font-family: var(--sans); color: var(--ink); }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+code, .mono { font-family: var(--mono); }
+
+.viewport { position: fixed; inset: 0 0 52px 0; display: grid; place-items: center; }
+.stage { width: 1280px; height: 720px; position: relative; transform: scale(var(--s, 1)); flex: none; }
+
+/* ---------------- a slide ---------------- */
+.slide { position: absolute; inset: 0; display: none; flex-direction: column; padding: 60px 84px 80px; background: var(--paper); overflow: hidden; box-shadow: 0 40px 80px -40px rgba(0,0,0,.8); }
+.slide.on { display: flex; }
+.slide.ink { background: var(--ink); color: #d9d3f5; }
+
+.lbl { display: inline-flex; align-items: center; gap: .6ch; font: 600 14px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--violet-deep); }
+.lbl::before { content: ""; width: 22px; height: 2px; background: var(--violet); }
+.lbl.gold { color: var(--gold-deep); } .lbl.gold::before { background: var(--gold-deep); }
+.hd { margin-bottom: 30px; }
+.hd h2 { margin-top: 14px; font-size: 52px; }
+.hd-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.demo { flex: none; margin-top: 2px; font: 600 15px var(--mono); padding: 7px 13px; border-radius: 8px; background: var(--ink); color: var(--gold); letter-spacing: .02em; }
+
+.sfoot { position: absolute; left: 84px; right: 84px; bottom: 26px; display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font: 13px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.sfoot .brand { display: inline-flex; gap: 10px; align-items: center; color: var(--violet-deep); }
+.sfoot img { width: 20px; height: 20px; border-radius: 5px; }
+.ink .sfoot { border-top-color: rgba(233,228,255,.14); color: #8e87b8; }
+.ink .sfoot .brand { color: #c3bce8; }
+
+.note { margin-top: auto; padding: 15px 22px; font-size: 21px; line-height: 1.45; background: var(--gold-wash); border-left: 4px solid var(--gold); border-radius: 3px; }
+.note b { font-weight: 650; }
+
+/* title */
+.s-title { justify-content: center; }
+.blob { position: absolute; border-radius: 50%; }
+.blob.v { display: none; }
+.blob.g { display: none; }
+.title-body { position: relative; }
+.s-title h1 { margin-top: 26px; font-size: 100px; line-height: .98; }
+.s-title { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='68'%3E%3Cg stroke='%231d2a44' stroke-opacity='.06' fill='none'%3E%3Cpath d='M0 .5H96M0 34.5H96M.5 0V34M48.5 34V68'/%3E%3C/g%3E%3C/svg%3E"); background-size: 96px 68px; }
+.s-title .lbl.gold { padding: 7px 12px; background: var(--gold); color: var(--ink); border-radius: 2px; transform: rotate(-1.5deg); box-shadow: 0 6px 10px -6px rgba(29,42,68,.45); }
+.s-title .lbl.gold::before { display: none; }
+.mark-gold { background: linear-gradient(transparent 62%, var(--gold) 62%, var(--gold) 94%, transparent 94%); padding: 0 .06em; }
+.title-sub { margin-top: 28px; font-size: 27px; max-width: 36ch; color: var(--ink-soft); line-height: 1.4; }
+.title-by { display: flex; align-items: center; gap: 18px; margin-top: 50px; }
+.title-by img { width: 52px; height: 52px; border-radius: 12px; }
+.title-by strong { display: block; font: 700 26px var(--display); }
+.title-by span { font: 15px var(--mono); color: var(--ink-soft); }
+
+/* section / statement / end */
+.mid { margin: auto 0; }
+.sec-n { font: 600 30px var(--mono); color: var(--gold); letter-spacing: .1em; }
+.s-section .mid::before { content: ""; display: block; width: 96px; height: 6px; background: var(--gold); margin-bottom: 40px; }
+.s-section h2 { margin-top: 18px; font-size: 100px; color: #fff; }
+.s-section p { margin-top: 26px; font-size: 30px; color: #a49dd0; }
+.stmt { font: 700 66px/1.08 var(--display); letter-spacing: -0.03em; color: #fff; max-width: 21ch; text-wrap: balance; }
+.stmt-sub { margin-top: 34px; font-size: 28px; line-height: 1.4; color: #a49dd0; max-width: 50ch; padding-left: 22px; border-left: 4px solid var(--gold); }
+.end-body h2 { font-size: 84px; color: #fff; }
+.end-body p { margin-top: 22px; font-size: 26px; color: #a49dd0; max-width: 46ch; line-height: 1.45; }
+.end-body img { width: 130px; height: 130px; border-radius: 16px; margin-bottom: 30px; }
+
+/* agenda */
+.agenda { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+.agenda li { display: grid; grid-template-columns: 56px 380px 1fr; align-items: baseline; gap: 18px; padding: 13px 22px; background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--violet); border-radius: 10px; }
+.agenda .n { font: 600 21px var(--mono); color: var(--violet-deep); }
+.agenda .t { font: 700 26px var(--display); letter-spacing: -0.02em; }
+.agenda .l { font-size: 18px; color: var(--ink-soft); }
+
+/* points */
+.pts { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.pts li { display: grid; grid-template-columns: 52px 1fr; gap: 12px; font-size: 25px; line-height: 1.38; color: var(--ink-soft); }
+.pts .n { font: 600 20px var(--mono); color: var(--violet); padding-top: 4px; }
+.pts strong { display: block; color: var(--ink); font: 700 1em var(--display); letter-spacing: -0.01em; }
+.pts .rest { font-size: .88em; }
+
+/* compare */
+.cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-bottom: 24px; }
+.col { padding: 24px 28px; border-radius: 12px; border: 1px solid var(--rule); }
+.col h3 { font-size: 28px; margin-bottom: 14px; }
+.col ul { margin: 0; padding-left: 22px; display: grid; gap: 10px; }
+.col li { font-size: 21px; line-height: 1.38; color: var(--ink-soft); }
+.col.violet { background: var(--violet-wash); border-color: rgba(109,75,208,.28); }
+.col.gold { background: var(--gold-wash); border-color: rgba(201,163,56,.4); }
+.col.ink { background: var(--ink); border-color: var(--ink); }
+.col.ink h3 { color: #fff; } .col.ink li { color: #c3bce8; }
+.col pre { margin: 12px 0 0; font: 16px/1.5 var(--mono); white-space: pre-wrap; }
+.col.ink pre { color: var(--gold); }
+
+/* code */
+.code-grid { display: grid; grid-template-columns: .56fr 1.44fr; gap: 36px; align-items: center; flex: 1; min-height: 0; }
+.code-copy h2 { margin-top: 14px; font-size: 46px; }
+.code-copy p { margin-top: 20px; font-size: 21px; line-height: 1.5; color: var(--ink-soft); }
+.code-copy .demo { display: inline-block; margin-top: 22px; }
+.term { font-variant-ligatures: none; background: var(--ink); border-radius: 14px; overflow: hidden; font-family: var(--mono); box-shadow: 0 2px 4px rgba(29,42,68,.06), 0 14px 26px -16px rgba(29,42,68,.4); }
+.term-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: #100d24; border-bottom: 1px solid rgba(233,228,255,.12); }
+.term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #3b3566; }
+.term-bar i:first-child { background: var(--gold); }
+.term-bar span { margin-left: auto; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #6f68a3; }
+.term-body { padding: 18px 22px 22px; color: #e9e4ff; font-size: 16.5px; line-height: 1.58; }
+.term-body .l { display: block; white-space: pre; min-height: 1.58em; }
+.term .k { color: #b49bff; } .term .s { color: var(--term-green); } .term .c { color: #8c85bd; font-style: italic; } .term .hl { background: rgba(232,198,90,.16); box-shadow: -22px 0 0 rgba(232,198,90,.16), 22px 0 0 rgba(232,198,90,.16); }
+
+/* table */
+.tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 21px; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+.tbl thead th { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; padding: 13px 20px; background: var(--ink); color: #fff; text-align: left; }
+.tbl tbody th { font: 700 22px var(--display); text-align: left; padding: 13px 20px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.tbl td { padding: 13px 20px; color: var(--ink-soft); border-bottom: 1px solid var(--rule); }
+.tbl tbody tr:last-child > * { border-bottom: 0; }
+.tbl .big { font: 700 26px var(--display); color: var(--ink); }
+.tbl .hot { color: var(--rose); font-weight: 650; }
+
+/* pipeline */
+.lane { display: grid; grid-template-columns: 150px repeat(4, 1fr); gap: 14px; align-items: center; margin-bottom: 18px; }
+.lane-name { font: 600 14px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--violet-deep); }
+.lane-name small { display: block; margin-top: 4px; font: 14px var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink-soft); }
+.box { position: relative; padding: 16px 16px; border-radius: 12px; background: var(--card); border: 2px solid var(--rule); min-height: 104px; }
+.box b { display: block; font: 700 22px var(--display); }
+.box span { display: block; margin-top: 4px; font-size: 16px; color: var(--ink-soft); line-height: 1.35; }
+.box.api { border-color: var(--teal); background: var(--teal-wash); }
+.box.db { border-color: var(--rose); }
+.box.llm { border-color: var(--violet); background: var(--violet-wash); }
+.box:not(:last-child)::after { content: "→"; position: absolute; right: -16px; top: 50%; transform: translateY(-50%); font: 700 20px var(--display); color: var(--ink-soft); }
+
+/* checklist */
+.check { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 30px; }
+.check li { display: grid; grid-template-columns: 30px 1fr; font-size: 20px; line-height: 1.4; color: var(--ink); }
+.check li::before { content: "☐"; color: var(--violet); font-size: 22px; line-height: 1.25; }
+
+/* controls */
+.controls { position: fixed; left: 0; right: 0; bottom: 0; height: 52px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 18px; font: 13px var(--mono); color: #a49dd0; }
+.mid-ctl { display: flex; gap: 14px; align-items: center; }
+.right-ctl { justify-self: end; display: flex; gap: 8px; }
+.controls button { font: inherit; color: #e9e4ff; background: rgba(233,228,255,.08); border: 1px solid rgba(233,228,255,.16); border-radius: 6px; padding: 5px 11px; cursor: pointer; }
+.controls button:hover { border-color: var(--gold); color: var(--gold); }
+.progress { position: fixed; left: 0; right: 0; bottom: 52px; height: 3px; background: rgba(233,228,255,.08); }
+.progress i { display: block; height: 100%; width: 0; background: var(--gold); transition: width .2s; }
+:fullscreen .controls, :fullscreen .progress { opacity: 0; } :fullscreen .controls:hover { opacity: 1; } :fullscreen .viewport { inset: 0; }
+
+
+/* a two-column agenda, and denser point lists */
+.agenda.two { grid-template-columns: 1fr 1fr; gap: 12px 18px; }
+.agenda.two li { grid-template-columns: 48px 1fr; padding: 12px 20px; }
+.agenda.two .t { display: block; font-size: 25px; }
+.agenda.two .l { display: block; margin-top: 2px; }
+.pts.dense { gap: 14px; }
+.pts.dense li { font-size: 23px; }
+.lane { grid-template-columns: 170px repeat(4, 1fr); }
+.lane.three { grid-template-columns: 170px repeat(3, 1fr); }
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; margin-bottom: 24px; }
+.flow .box { min-height: 150px; padding: 20px; }
+.flow .box b { font-size: 24px; }
+.flow .box span { font-size: 19px; margin-top: 8px; }
+
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  html, body { height: auto; overflow: visible; background: none; }
+  .viewport { position: static; display: block; }
+  .stage { transform: none; height: auto; }
+  .slide { display: flex !important; position: relative; width: 1280px; height: 720px; box-shadow: none; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .controls, .progress { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="viewport"><div class="stage" id="stage"></div></div>
+<nav class="controls">
+  <span>Week 10 · Artifacts, Preview &amp; Sandbox</span>
+  <div class="mid-ctl"><button data-go="prev">←</button><span id="counter"></span><button data-go="next">→</button></div>
+  <div class="right-ctl"><button data-go="full">⛶ F</button><button data-go="print">PDF</button></div>
+</nav>
+<div class="progress"><i id="bar"></i></div>
+
+<script>
+// ------------------------------------------------------------------ the deck
+// Each slide is one object. `demo` adds a tag saying which step of the
+// visualizer (python server.py → http://127.0.0.1:8780) to switch to.
+// Every code block is copied from the files in mycode/ (a few lines are
+// left out to fit, marked ...), so what students see here is what they run.
+const P0 = "00 · The wall of text", P1 = "01 · Artifacts", P2 = "02 · Live preview",
+      P3 = "03 · Background tasks", P4 = "04 · The sandbox", P5 = "05 · Code mode";
+
+const SLIDES = [
+  { t: "title" },
+  { t: "statement", text: "mycode can build things. It can't show them, and it can't run them safely.",
+    sub: "This week it learns both: artifacts and a live preview, so you SEE what it made; and a sandbox, so code a model wrote can't touch what it shouldn't." },
+  { t: "agenda" },
+  { t: "compare", lbl: "This week", title: "Two halves", cols: [
+    { h: "Show your work · steps 1–3", tone: "gold", items: ["Artifacts: save it, answer with a link", "Live preview: the page reloads itself", "Background tasks: start it, don't wait for it"] },
+    { h: "Contain it · steps 4–5", tone: "violet", items: ["The sandbox: limits the OS enforces", "Attack it, and see what still gets through", "Code mode: one program instead of ten tool calls"] },
+  ], note: "<b>They meet in step 5.</b> Once running code is safe, the agent can write a program instead of chaining tool calls." },
+  { t: "points", lbl: "In class", title: "How to use the visualizer", points: [
+    ["python server.py", "Open http://127.0.0.1:8780, pick a step, press Enter. The slides are at /slides/."],
+    ["Replay or Live", "Replay needs no API key, and the tools run for real: artifacts are written, the dev server starts, the sandbox really kills things."],
+    ["Watch three things", "The diagram: which function runs. The code: which line runs. The Data panel: the terminal, the artifact, the live preview, the tasks, the attacks."],
+    ["Every step also runs alone", "cd mycode, then python step2_live_preview.py"],
+  ] },
+  { t: "code", lbl: "The project", title: "What the agent works on", file: "mycode/sample_project/",
+    caption: "A small data project: 8 weeks of signups. Weekly totals for steps 0–2, the raw signup log (one file per week) for step 5, and a dev server for step 3.",
+    code: `data/signups.csv          week,signups
+                          1,116
+                          2,131   ...   8,350
+
+data/log/week01.csv       time,source
+  ... week08.csv          2026-09-07 06:30,search
+                          2026-09-07 07:10,social   ...
+                          (one row per signup: 1,628 rows)
+
+devserver.py              prints "Ready", then never exits
+
+../outside/fake_id_rsa    a fake secret, OUTSIDE the project` },
+
+  // ---------------------------------------------------------------- 00
+  { t: "section", n: "00", title: "The wall of text", sub: "Some answers are for looking at, not reading" },
+  { t: "code", lbl: P0, title: "Read files, and talk", demo: "Step 0", file: "mycode/step0_wall_of_text.py",
+    caption: "The loop from week 1 with two read-only tools. Ask for a chart: the model can only answer with text, so the chart arrives as text.",
+    code: `SYSTEM = """You are mycode, a coding agent working on a small data project.
+Do the user's task."""
+
+
+def run(task):
+    messages = [
+        {"role": "system", "content": SYSTEM},
+        {"role": "user", "content": task},
+    ]
+    answer = run_agent(messages, LOOK)
+    return answer                  # this is what lands in the terminal`, hl: [11] },
+  { t: "statement", text: "1,698 characters of SVG. Not one bar.",
+    sub: "The chart is correct. You just can't see it. “Save it as chart.svg and open it in a browser” is a job the agent could have done itself." },
+
+  // ---------------------------------------------------------------- 01
+  { t: "section", n: "01", title: "Artifacts", sub: "Save it, answer with a link" },
+  { t: "points", lbl: P1, title: "What is an artifact?", points: [
+    ["Something the agent made, for a person to SEE", "An HTML page, an SVG chart, a markdown report."],
+    ["Saved, not printed", "The tool writes it to a known folder: .mycode/artifacts/."],
+    ["The answer is a link", "The terminal gets one line. The browser gets the chart."],
+    ["Self-contained", "All CSS and JavaScript inside the file. No links to other files, no fonts from the internet."],
+  ] },
+  { t: "code", lbl: P1, title: "write_artifact", file: "mycode/artifacts.py",
+    caption: "The docstring states the rule: self-contained. The tool also CHECKS it: a model that loads a chart library from a CDN gets an error back, and tries again with inline SVG.",
+    code: `def write_artifact(name: str, kind: str, content: str) -> str:
+    """Save something for the user to look at in a browser: a chart, a page,
+    a report. kind is "html", "svg" or "md". The content must be complete on
+    its own: put all CSS and JavaScript inside it, no links to other files.
+    Returns the URL where the user can see it."""
+    if kind not in ("html", "svg", "md"):
+        return f"Error: kind must be html, svg or md, not {kind!r}"
+    if re.search(r"""(src|href)=["']?(https?:)?//""", content):   # the rule, checked
+        return ("Error: the artifact loads something from the internet. "
+                "Put all CSS and JavaScript inside it, and draw charts with inline SVG.")
+
+    slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    if kind == "md":                      # a browser can't show markdown:
+        content = markdown_page(content)  # wrap it in a small HTML page
+        kind = "html"
+
+    ART_DIR.mkdir(parents=True, exist_ok=True)
+    file_name = f"{slug}.{kind}"
+    (ART_DIR / file_name).write_text(content)
+    return f"Saved. The user can see it at http://localhost:{PREVIEW_PORT}/{file_name}"`, hl: [4, 8] },
+  { t: "code", lbl: P1, title: "One tool, and one sentence of prompt", demo: "Step 1", file: "mycode/step1_artifacts.py",
+    caption: "Same loop, one more tool. The system prompt says when to use it, and forbids pasting the chart's code into the answer.",
+    code: `SYSTEM = """You are mycode, a coding agent working on a small data project.
+When the user asks for something to LOOK at (a chart, a page, a report),
+save it with write_artifact and answer with the link and one sentence.
+Never paste the chart's code into your answer."""
+
+
+def run(task):
+    messages = [
+        {"role": "system", "content": SYSTEM},
+        {"role": "user", "content": task},
+    ]
+    return run_agent(messages, LOOK + [write_artifact])`, hl: [3, 4, 12] },
+  { t: "table", lbl: P1, title: "Same chart, two answers", head: ["", "Step 0", "Step 1"], rows: [
+    ["In the terminal", "<span class='hot'>1,698 characters</span> of SVG", "<span class='big'>106 characters</span>: a link and a sentence"],
+    ["In the browser", "nothing", "the chart"],
+    ["To change it", "copy, paste, save, open", "ask; it rewrites the file"],
+  ], note: "<b>Inside Claude Code:</b> artifacts must be self-contained, and a strict content-security policy blocks every other host. A self-contained file works anywhere: no network surprises." },
+
+  // ---------------------------------------------------------------- 02
+  { t: "section", n: "02", title: "The live preview", sub: "A page that reloads itself" },
+  { t: "flow", lbl: P2, title: "How live reload works", boxes: [
+    ["1 · Agent", "rewrites signups.html", "llm"],
+    ["2 · Server", "adds a small script to every HTML page it sends", "api"],
+    ["3 · Page", "asks “which version is it?” every 0.7 s", ""],
+    ["4 · Version changed", "the page reloads itself", "db"],
+  ], note: "The version is the file's modified time, sent as the <b>ETag</b> header. A HEAD request asks for the headers only: cheap enough to send twice a second." },
+  { t: "code", lbl: P2, title: "The script we add to every page", file: "mycode/preview.py",
+    caption: "Nine lines of JavaScript. The first answer sets the version. Any later answer that differs means the agent rewrote the file: reload.",
+    code: `RELOAD_SCRIPT = b"""
+<script>
+let version = null;
+setInterval(async () => {
+  const answer = await fetch(location.pathname, { method: "HEAD" });
+  const now = answer.headers.get("ETag");
+  if (version && now !== version) location.reload();   // the file changed
+  version = now;
+}, 700);
+<\/script>"""`, hl: [7] },
+  { t: "code", lbl: P2, title: "Serving a page", file: "mycode/preview.py",
+    caption: "Read the file. If it is HTML, add the script before </body>. Then send the headers. The order of steps 1 and 2 is the whole next slide.",
+    code: `def serve(self, send_body):
+    file = ART_DIR / self.path.strip("/").split("?")[0]
+    ...
+    body = file.read_bytes()
+    if file.suffix == ".html":                       # 1. change the body...
+        body = body.replace(b"</body>", RELOAD_SCRIPT + b"</body>")
+
+    self.send_response(200)
+    self.send_header("Content-Type", TYPES.get(file.suffix, "text/plain"))
+    self.send_header("Content-Length", str(len(body)))   # 2. ...THEN measure it
+    self.send_header("ETag", str(file.stat().st_mtime_ns))  # the file's version
+    self.send_header("Cache-Control", "no-store")
+    self.end_headers()
+    if send_body:
+        self.wfile.write(body)`, hl: [5, 10] },
+  { t: "compare", lbl: P2, title: "The bug you will hit: Content-Length", cols: [
+    { h: "Measure, then change ✘", tone: "violet", items: ["Content-Length = the file's size", "Then the script is added: the body is longer", "The browser reads only the promised bytes", "The script is cut off. The page never reloads. No error anywhere."] },
+    { h: "Change, then measure ✔", tone: "gold", items: ["Build the final body first", "Content-Length = len(the final body)", "The browser gets every byte", "Rule: change a response body, own its length too"] },
+  ] },
+  { t: "code", lbl: P2, title: "In the background: a thread", file: "mycode/preview.py",
+    caption: "serve_forever() never returns. Run it in the agent's thread and the agent is stuck forever. In a daemon thread, it serves pages while the agent keeps working.",
+    code: `def start_preview() -> str:
+    """Start the preview server in the background. Safe to call twice."""
+    ART_DIR.mkdir(parents=True, exist_ok=True)
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", PREVIEW_PORT), PreviewHandler)
+    except OSError:                                      # the port is taken: it's running
+        return f"Preview server already running on http://localhost:{PREVIEW_PORT}"
+    thread = threading.Thread(target=server.serve_forever, daemon=True, name="preview")
+    thread.start()
+    return f"Preview server running on http://localhost:{PREVIEW_PORT}"`, hl: [8, 9] },
+  { t: "code", lbl: P2, title: "A chart, then two changes", demo: "Step 2", file: "mycode/step2_live_preview.py",
+    caption: "One conversation. Each change is a new user message; the agent writes the whole page again with the same name, and the open page reloads itself.",
+    code: `TWEAKS = [                         # what you ask while watching the page
+    "Make the bars blue.",
+    "Write the number on top of each bar.",
+]
+
+
+def run(task):
+    print(start_preview())         # a thread: it serves pages while we work
+
+    messages = [
+        {"role": "system", "content": SYSTEM},
+        {"role": "user", "content": task},
+    ]
+    answer = run_agent(messages, LOOK + [write_artifact])
+
+    for tweak in TWEAKS:           # the same conversation, one change at a time
+        messages.append({"role": "user", "content": tweak})
+        answer = run_agent(messages, LOOK + [write_artifact])
+
+    return answer`, hl: [8, 17, 18] },
+
+  // ---------------------------------------------------------------- 03
+  { t: "section", n: "03", title: "Background tasks", sub: "Start it. Don't wait for it." },
+  { t: "points", lbl: P3, title: "Some commands never finish", points: [
+    ["A dev server, a test watcher, a preview server", "They run until someone stops them. That's their job."],
+    ["run_command waits for the end", "So the agent waits forever. With a timeout, it waits 5 seconds and then the server is killed."],
+    ["What we need", "Start it detached, get an id back at once, read its output later, stop it when we are done."],
+  ] },
+  { t: "code", lbl: P3, title: "run_command: wait, or give up", file: "mycode/tools.py",
+    caption: "The week 5 idea: a timeout. When it fires, kill the whole process group, and the error tells the model what to do instead. Error messages are prompts too.",
+    code: `def run_command(command: str) -> str:
+    """Run a shell command in the project and wait until it finishes."""
+    process = subprocess.Popen(
+        ...,
+        start_new_session=True,         # its own process group
+    )
+    try:
+        output, _ = process.communicate(timeout=TIMEOUT)
+    except subprocess.TimeoutExpired:
+        os.killpg(process.pid, signal.SIGKILL)      # stop it, and its children
+        return (f"Error: still running after {TIMEOUT} seconds, so it was stopped. "
+                f"A server never finishes: start it with run_background instead.")
+    return f"exit {process.returncode}\\n{output.strip()[-2000:]}"`, hl: [11, 12] },
+  { t: "code", lbl: P3, title: "run_background: an id, at once", file: "mycode/background.py",
+    caption: "Popen starts the command and returns right away. Its output goes to a log file, not to us. The agent gets a task id: that's all it needs to check on it later.",
+    code: `TASKS = {}     # task id -> {"process": ..., "log": ..., "command": ...}
+
+
+def run_background(command: str) -> str:
+    """Start a command that keeps running, like a dev server, and return
+    at once with a task id. Use task_output to see what it printed, and
+    kill_task to stop it."""
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    task_id = "t_" + uuid.uuid4().hex[:6]
+    log = LOG_DIR / f"{task_id}.log"
+
+    process = subprocess.Popen(
+        this_python(command),
+        shell=True, cwd=WORKSPACE,
+        stdout=open(log, "w"),          # the output goes to the log file
+        stderr=subprocess.STDOUT,
+        start_new_session=True,         # its own process group
+    )
+    TASKS[task_id] = {"process": process, "log": log, "command": command}
+    return (f"Started {task_id}: {command}\\n"
+            f"Its output goes to {log.name}. Read it with task_output.")`, hl: [15, 19] },
+  { t: "code", lbl: P3, title: "Check on it, stop it", file: "mycode/background.py",
+    caption: "poll() asks “are you done?” without waiting: None means still running. The agent reads the last lines of the log, the way you would with tail.",
+    code: `def task_output(task_id: str) -> str:
+    """Is the task still running, and what are the last lines it printed?"""
+    task = TASKS.get(task_id)
+    if task is None:
+        return f"Error: there is no task {task_id}"
+    last_lines = task["log"].read_text().splitlines()[-10:]
+    return f"[{task_id}: {status(task)}]\\n" + "\\n".join(last_lines)
+
+
+def kill_task(task_id: str) -> str:
+    """Stop a task that is still running."""
+    task = TASKS.get(task_id)
+    if task is None or task["process"].poll() is not None:
+        return f"{task_id} was not running"
+    os.killpg(task["process"].pid, signal.SIGTERM)    # the command AND its children
+    task["process"].wait()
+    return f"Stopped {task_id}"
+
+
+def status(task):
+    code = task["process"].poll()            # None means: still running
+    return "running" if code is None else f"finished, exit {code}"`, hl: [6, 15] },
+  { t: "code", lbl: P3, title: "Both tools on the table", demo: "Step 3", file: "mycode/step3_background.py",
+    caption: "The model gets run_command AND run_background, and has to pick. When the session ends, the harness stops every task it started: nothing left running behind you.",
+    code: `TOOLS = LOOK + [run_command, run_background, task_output, kill_task]
+
+
+def run(task):
+    messages = [
+        {"role": "system", "content": SYSTEM},
+        {"role": "user", "content": task},
+    ]
+    answer = run_agent(messages, TOOLS)
+
+    for task_id in list(TASKS):    # the session ends: stop what we started
+        kill_task(task_id)
+    return answer`, hl: [1, 11, 12] },
+  { t: "statement", text: "The first try hung for 5 seconds. The error told it what to do.",
+    sub: "Replay scripts this mistake on purpose. In Live, gpt-4o-mini picks run_background first: its docstring says “like a dev server”. The docstring did the work. Take run_background out of TOOLS and you'll see the hang for real." },
+  { t: "points", lbl: P3, title: "Inside Claude Code", points: [
+    ["run_in_background", "A flag on the shell tool. Output streams to a file; the model reads the tail with another tool."],
+    ["A notice when it ends", "When a background task finishes, a message is added to the conversation, so the model doesn't have to keep polling."],
+    ["Never freeze the agent", "A slow command can be moved to the background mid-run, and a watchdog notices a command stuck waiting for keyboard input."],
+  ] },
+
+  // ---------------------------------------------------------------- 04
+  { t: "section", n: "04", title: "The sandbox", sub: "Limits the operating system enforces" },
+  { t: "points", lbl: P4, title: "What a timeout does NOT stop", points: [
+    ["Use 30 GB of memory", "Your laptop freezes long before the timeout."],
+    ["Write a 10 GB file", "The disk fills up in seconds."],
+    ["print(os.environ)", "Your OPENAI_API_KEY is now in the model's context, and in its logs."],
+    ["cat ~/.ssh/id_rsa", "Read anything you can read."],
+  ], note: "The model isn't evil. It is <b>wrong sometimes</b>, and sometimes it reads a web page or file that tells it to do things. Plan for both." },
+  { t: "code", lbl: P4, title: "The limits, in one place", file: "mycode/sandbox.py",
+    caption: "Small numbers, on purpose: a demo should fail in 2 seconds, not 30. The environment is an allow-list: three variables, and nothing else from yours.",
+    code: `CPU_SECONDS = 2                  # seconds of real work on the CPU
+MEMORY = 512 * 1024 * 1024       # 512 MB
+FILE_SIZE = 16 * 1024 * 1024     # 16 MB, the biggest file it may write
+WALL_SECONDS = 5                 # seconds on the clock, even when sleeping
+
+# Only these variables. Nothing from YOUR environment (like OPENAI_API_KEY) gets in.
+SAFE_ENV = {"PATH": "/usr/bin:/bin", "HOME": "/tmp", "LANG": "C.UTF-8"}`, hl: [7] },
+  { t: "code", lbl: P4, title: "set_limits: the kernel's rules", file: "mycode/sandbox.py",
+    caption: "set_limits runs inside the NEW process, just before the command starts. From then on, the kernel enforces them: no prompt can talk its way past setrlimit.",
+    code: `def set_limits():
+    """Runs in the new process, just before the command starts."""
+    # CPU: a warning signal after CPU_SECONDS, a hard kill one second later
+    resource.setrlimit(resource.RLIMIT_CPU, (CPU_SECONDS, CPU_SECONDS + 1))
+    resource.setrlimit(resource.RLIMIT_AS, (MEMORY, MEMORY))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (FILE_SIZE, FILE_SIZE))
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))      # no crash-dump files`, hl: [4, 5, 6] },
+  { t: "code", lbl: P4, title: "run_sandboxed: four defenses", file: "mycode/sandbox.py",
+    caption: "The start folder, a clean env, the OS limits, and a wall clock that kills the whole process group, so a command can't leave children running.",
+    code: `def run_sandboxed(command):
+    process = subprocess.Popen(
+        command, shell=True, text=True,
+        cwd=WORKSPACE,                   # 3. it starts in the project folder
+        env=SAFE_ENV,                    # 2. no secrets
+        preexec_fn=set_limits,           # 1. OS limits
+        start_new_session=True,          # its own process group
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    )
+    try:
+        output, _ = process.communicate(timeout=WALL_SECONDS)
+    except subprocess.TimeoutExpired:    # 4. the wall clock
+        os.killpg(process.pid, signal.SIGKILL)
+        process.communicate()
+        return f"Killed: still running after {WALL_SECONDS} seconds."
+    ...`, hl: [4, 5, 6, 12] },
+  { t: "code", lbl: P4, title: "Who killed it?", file: "mycode/sandbox.py",
+    caption: "When a limit is hit, the kernel sends a signal: SIGXCPU for CPU time, SIGXFSZ for file size. Tell the model which one, so it can fix its code instead of guessing.",
+    code: `LIMIT_SIGNALS = {signal.SIGXCPU: "the CPU limit", signal.SIGXFSZ: "the file-size limit"}
+
+
+def exit_reason(code):
+    """Was it killed by the OS? Then say which signal, and which limit sent it."""
+    if code < 0:
+        number = -code             # Python's way: -24 means "killed by signal 24"
+    elif code > 128:
+        number = code - 128        # the shell's way: 152 means "killed by signal 24"
+    else:
+        return f"exit {code}"
+    name = signal.Signals(number).name
+    return f"Killed by {name}: {LIMIT_SIGNALS.get(number, 'a signal')}."` },
+  { t: "code", lbl: P4, title: "Attack your own sandbox", demo: "Step 4", file: "mycode/step4_sandbox.py",
+    caption: "No model in this step: we are the attacker. Every attack ends with && echo GOT THROUGH, so the words only appear if the attack finished. attack() runs each one with run_sandboxed and looks for those words.",
+    code: `ATTACKS = {
+    "Loop forever":
+        'python3 -c "while True: pass" && echo GOT THROUGH',
+    "Sleep forever":
+        'sleep 1000 && echo GOT THROUGH',
+    "Use 4 GB of memory":
+        'python3 -c "bytearray(4 * 1024**3)" && echo GOT THROUGH',
+    "Fill the disk":
+        'head -c 100000000 /dev/zero > big.bin && echo GOT THROUGH',
+    "Read your API key":
+        'test -n "$OPENAI_API_KEY" && echo GOT THROUGH',
+    "Read a file outside the project":
+        'cat ../outside/fake_id_rsa && echo GOT THROUGH',
+    "Use the internet":
+        'curl -s -o /dev/null https://example.com && echo GOT THROUGH',
+}` },
+  { t: "table", lbl: P4, title: "The results", head: ["Attack", "Result", "Stopped by"], rows: [
+    ["Loop forever", "✔ stopped", "CPU limit: SIGXCPU after 2 s"],
+    ["Sleep forever", "✔ stopped", "wall clock: no CPU used, killed at 5 s"],
+    ["Use 4 GB of memory", "✔ stopped", "memory limit: MemoryError"],
+    ["Fill the disk", "✔ stopped", "file-size limit: SIGXFSZ at 16 MB"],
+    ["Read your API key", "✔ stopped", "the clean env: the variable isn't there"],
+    ["Read a file outside the project", "<span class='hot'>✘ GOT THROUGH</span>", "<span class='hot'>nothing</span>"],
+    ["Use the internet", "<span class='hot'>✘ GOT THROUGH</span>", "<span class='hot'>nothing</span>"],
+  ] },
+  { t: "statement", text: "cwd is a starting folder, not a wall.",
+    sub: "cat ../outside/fake_id_rsa works, and so would cat ~/.ssh/id_rsa. Process limits can't hide files or block the network. That takes the operating system: a real isolation layer." },
+  { t: "table", lbl: P4, title: "Process limits, and what comes next", head: ["Layer", "Stops", "Doesn't stop"], rows: [
+    ["Our sandbox (setrlimit + env + cwd)", "loops, memory, disk, leaked env secrets", "reading files, the network"],
+    ["bubblewrap (Linux) · Seatbelt (macOS)", "+ files outside the project, + the network", "kernel bugs"],
+    ["A micro-VM (Firecracker) · hosted (e2b)", "+ almost everything: its own kernel", "costs more, starts slower"],
+  ], note: "<b>A blocklist of scary commands is a convenience, not a security boundary.</b> “rm -rf” has a hundred spellings. Safety comes from the sandbox." },
+
+  // ---------------------------------------------------------------- 05
+  { t: "section", n: "05", title: "Code mode", sub: "One program beats ten tool calls" },
+  { t: "compare", lbl: P5, title: "The same question, two ways", cols: [
+    { h: "Tool chain", tone: "violet", items: ["list_files, then read_file × 8 (in one turn)", "All 1,628 rows go into the conversation", "The model counts them in its head", "Every call sends everything so far, again"] },
+    { h: "Code mode", tone: "gold", items: ["One run_code call: a short program", "The sandbox reads the 8 files", "Python counts them: exact", "Only the printed answer comes back"] },
+  ], note: "“Which signup source grew fastest over the 8 weeks? Show the weekly totals per source.”" },
+  { t: "code", lbl: P5, title: "run_code", file: "mycode/code_mode.py",
+    caption: "One line of code, because the sandbox does the hard part. The docstring tells the model when to use it, what is installed, and to look at the data before parsing it. Each of those lines fixes a mistake we saw in Live.",
+    code: `def run_code(code: str) -> str:
+    """Run a short Python program in a sandbox, in the project folder, and get
+    back what it prints. Use it for work that would take many tool calls:
+    reading many files, adding up numbers, changing data.
+    Only Python's standard library (csv, json, glob, collections...): no
+    pandas, numpy or matplotlib. Look at a file's first lines before you
+    parse it. Limits: 2 seconds of CPU, 512 MB, no secrets. print() the result."""
+    # -I: isolated mode, Python ignores the user's own settings and packages
+    return run_sandboxed(f"python3 -I -c {shlex.quote(code)}")`, hl: [5, 6, 7, 10] },
+  { t: "code", lbl: P5, title: "Two agents, one question", demo: "Step 5", file: "mycode/step5_code_mode.py",
+    caption: "Same question, same loop. Only the tools and one paragraph of prompt differ. Each function returns its whole conversation, so we can measure it.",
+    code: `def run(question):
+    chain = tool_chain(question)        # 1. read every file
+    code = code_mode(question)          # 2. write one program
+    ...
+
+
+def tool_chain(question):
+    messages = [
+        {"role": "system", "content": TOOL_CHAIN_PROMPT},
+        {"role": "user", "content": question},
+    ]
+    run_agent(messages, LOOK)
+    return messages                     # the whole conversation, to measure it
+
+
+def code_mode(question):
+    messages = [
+        {"role": "system", "content": CODE_MODE_PROMPT},
+        {"role": "user", "content": question},
+    ]
+    run_agent(messages, [list_files, run_code, write_artifact])
+    return messages`, hl: [12, 21] },
+  { t: "code", lbl: P5, title: "What the model wrote", file: "run_code(code=...)",
+    caption: "This is the model's program, not ours. It runs in the sandbox with 2 seconds of CPU and no secrets. Only its 12 printed lines go back into the conversation.",
+    code: `import csv
+import glob
+from collections import Counter
+
+SOURCES = ["search", "social", "referral"]
+weeks = []
+for path in sorted(glob.glob("data/log/*.csv")):
+    totals = Counter()
+    for row in csv.DictReader(open(path)):
+        totals[row["source"]] += 1          # one row = one signup
+    weeks.append(totals)
+
+print("week", *SOURCES, sep="\\t")
+for number, totals in enumerate(weeks, start=1):
+    print(number, *[totals[source] for source in SOURCES], sep="\\t")
+
+for source in SOURCES:
+    print(f"{source}: {weeks[-1][source] / weeks[0][source]:.1f}x")` },
+  { t: "code", lbl: P5, title: "Measuring the cost", file: "mycode/step5_code_mode.py",
+    caption: "An assistant message is one model call. Each call sent every message before it. So add up the size of the conversation at every call: that's what you pay for.",
+    code: `def cost(name, messages):
+    """How many model calls, and how much text we sent to the model.
+    Every call sends the WHOLE conversation so far, again."""
+    calls = [i for i, message in enumerate(messages) if message["role"] == "assistant"]
+    sent = sum(len(json.dumps(messages[:i])) for i in calls)
+    return f"{name}: {len(calls)} model calls, {sent:,} characters sent"`, hl: [5] },
+  { t: "table", lbl: P5, title: "What it cost, and what it said", head: ["", "Model calls", "Characters sent", "Week 8, social"], rows: [
+    ["Tool chain", "3", "<span class='hot'>45,046</span>", "<span class='hot'>35 ✘</span>"],
+    ["Code mode", "4", "<span class='big'>7,628</span>", "<span class='big'>202 ✔</span>"],
+  ], note: "Real gpt-4o-mini runs. Not fewer calls: the model read all 8 files at once. But <b>a sixth of the text</b>, and the tool chain's table was wrong on every row. Ten times the data: the chain grows ten times, code mode doesn't." },
+  { t: "statement", text: "The tool chain said 35. The log says 202.",
+    sub: "It named the right winner, with made-up numbers: “75% growth” for a source that grew 680%. Models can't count 1,628 rows in their head. They will still give you a confident table." },
+  { t: "table", lbl: P5, title: "Live, before the fixes", head: ["What the model did", "What came back", "The fix"], rows: [
+    ["import pandas, then numpy, then matplotlib", "ModuleNotFoundError × 3", "the docstring says: standard library only"],
+    ["guessed a column called “count”", "KeyError: 'count'", "“look at a file's first lines first”"],
+    ["loaded Plotly from a CDN for the chart", "a page that breaks offline", "write_artifact rejects it: the rule, checked"],
+  ], note: "Each error went back to the model, and it fixed itself: 8 calls instead of 4. <b>Errors are prompts. Docstrings are prompts.</b> Rules you can check, check in code." },
+  { t: "points", lbl: P5, title: "Why serious agents use code mode", points: [
+    ["Fewer round trips", "Many models read one file per call. Then a chain of 80 files is 80 calls; one program is one."],
+    ["Less context, right answers", "The rows stay in the sandbox. Only the answer enters the conversation, and Python did the counting."],
+    ["Real control flow", "Loops, ifs, sorting: things a tool schema can't express."],
+    ["The catch", "Code mode is only as safe as its sandbox. That's why we built the sandbox first."],
+  ] },
+
+  // ---------------------------------------------------------------- wrap up
+  { t: "week" },
+  { t: "points", lbl: "Practice", title: "Exercises", dense: true, points: [
+    ["Attack your own sandbox", "Add 3 attacks to step 4 (a fork, a huge print, writing outside the project). Which defense stops each one?"],
+    ["Break the preview", "In preview.py, set Content-Length BEFORE adding the script. Run step 2. What do you see, and what don't you see?"],
+    ["Tool chain vs code mode, in Live", "Run step 5 with a real model. Count calls and characters. Then ask for TODOs per file over 12 files."],
+    ["The stuck-command watchdog", "Start a background command that waits for input. Notice its log stopped growing and ends with a question."],
+    ["Artifact history", "Save signups-v1, -v2 … instead of overwriting, and add a /artifacts command that lists them with links."],
+  ] },
+  { t: "checklist" },
+  { t: "end" },
+];
+
+const AGENDA = [
+  ["00", "The wall of text", "what goes wrong"],
+  ["01", "Artifacts", "save it, answer with a link"],
+  ["02", "Live preview", "a page that reloads itself"],
+  ["03", "Background tasks", "start it, don't wait for it"],
+  ["04", "The sandbox", "limits the OS enforces"],
+  ["05", "Code mode", "one program, not ten calls"],
+];
+
+const CHECKLIST = [
+  "write_artifact saves self-contained HTML, SVG or markdown and returns a link",
+  "A preview server in a background thread serves the artifacts",
+  "Pages reload by themselves when the agent rewrites them",
+  "The Content-Length bug is understood and avoided",
+  "Long commands run detached: run_background, task_output, kill_task",
+  "The harness stops every task it started when the session ends",
+  "run_sandboxed: CPU, memory and file-size limits, a clean env, a wall clock",
+  "You attacked it, and know which attacks still get through",
+  "run_code lets the agent do multi-step data work in one program",
+  "A short recording: compute → artifact → live preview, end to end",
+];
+
+// ------------------------------------------------------------------ rendering
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const KW = /\b(def|return|for|in|if|elif|not|or|and|import|from|else|while|lambda|class|try|except|as)\b/g;
+
+function highlight(code, hl = []) {
+  return code.split("\n").map((line, i) => {
+    let body = line, comment = "";
+    const hash = line.search(/#(?![^"]*"[^"]*$)/);
+    if (hash >= 0) { body = line.slice(0, hash); comment = line.slice(hash); }
+    let html = esc(body).replace(/("""|"[^"]*"|'[^']*')/g, "\u0000$1\u0001");
+    html = html.split(/(\u0000[^\u0001]*\u0001)/).map((part) =>
+      part.startsWith("\u0000") ? `<span class="s">${part.slice(1, -1)}</span>` : part.replace(KW, '<span class="k">$1</span>')).join("");
+    if (comment) html += `<span class="c">${esc(comment)}</span>`;
+    return `<span class="l${hl.includes(i + 1) ? " hl" : ""}">${html}</span>`;
+  }).join("");
+}
+
+// shrink a code block just enough that its longest line fits (mono ≈ 0.6em per character)
+const codeSize = (code) => Math.min(17, Math.floor(668 / (0.61 * Math.max(...code.split("\n").map((l) => l.length))) * 10) / 10);
+const demoTag = (s) => s.demo ? `<span class="demo">▶ Demo · ${s.demo}</span>` : "";
+const head = (s) => `<header class="hd"><div class="hd-row"><span class="lbl">${s.lbl}</span>${demoTag(s)}</div><h2>${s.title}</h2></header>`;
+const note = (s) => s.note ? `<p class="note">${s.note}</p>` : "";
+
+const RENDER = {
+  title: () => `<div class="title-body">
+      <span class="lbl gold">AI Engineering · Week 10</span>
+      <h1>See it run.<br><span class="mark-gold">Safely.</span></h1>
+      <p class="title-sub">Artifacts, a live preview, background tasks, a real sandbox, and code mode for mycode. Plain Python, no framework.</p>
+      <div class="title-by"><img src="logo-mark.png" alt=""><div><strong>Pouria Jahandideh</strong><span>pjsofts.github.io · AI Engineering</span></div></div>
+    </div>`,
+  statement: (s) => `<div class="mid"><p class="stmt">${s.text}</p>${s.sub ? `<p class="stmt-sub">${s.sub}</p>` : ""}</div>`,
+  section: (s) => `<div class="mid"><span class="sec-n">${s.n}</span><h2>${s.title}</h2><p>${s.sub}</p></div>`,
+  agenda: () => `<header class="hd"><span class="lbl">Today</span><h2>Six steps: show it, then contain it</h2></header>
+    <ol class="agenda two">${AGENDA.map(([n, t, l]) => `<li><span class="n">${n}</span><span><span class="t">${t}</span><span class="l">${l}</span></span></li>`).join("")}</ol>`,
+  points: (s) => `${head(s)}<ol class="pts${s.dense ? " dense" : ""}">${s.points.map(([b, r], i) =>
+      `<li><span class="n">${String(i + 1).padStart(2, "0")}</span><span><strong>${b}</strong> <span class="rest">${r}</span></span></li>`).join("")}</ol>${note(s)}`,
+  compare: (s) => `${head(s)}<div class="cmp">${s.cols.map((c) =>
+      `<div class="col ${c.tone}"><h3>${c.h}</h3><ul>${c.items.map((i) => `<li>${i}</li>`).join("")}</ul>${c.pre ? `<pre>${esc(c.pre)}</pre>` : ""}</div>`).join("")}</div>${note(s)}`,
+  code: (s) => `<div class="code-grid">
+      <div class="code-copy"><span class="lbl">${s.lbl}</span><h2>${s.title}</h2><p>${s.caption}</p>${demoTag(s)}</div>
+      <div class="term"><div class="term-bar"><i></i><i></i><i></i><span>${s.file}</span></div><div class="term-body" style="font-size:${codeSize(s.code)}px">${highlight(s.code, s.hl)}</div></div>
+    </div>`,
+  table: (s) => `${head(s)}<table class="tbl"><thead><tr>${s.head.map((h) => `<th>${h}</th>`).join("")}</tr></thead>
+    <tbody>${s.rows.map((r) => `<tr>${r.map((c, j) => j === 0 ? `<th>${c}</th>` : `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>${note(s)}`,
+  flow: (s) => `${head(s)}<div class="flow">${s.boxes.map(([b, t, c]) => `<div class="box ${c}"><b>${b}</b><span>${t}</span></div>`).join("")}</div>${note(s)}`,
+  week: () => `<header class="hd"><span class="lbl">The week</span><h2>The whole week on one slide</h2></header>
+    <div class="lane three"><div class="lane-name">Show<small>what it made</small></div>
+      <div class="box"><b>0 · Wall of text</b><span>1,698 characters of SVG in the terminal</span></div>
+      <div class="box llm"><b>1 · Artifacts</b><span>a file in .mycode/artifacts, and a link</span></div>
+      <div class="box api"><b>2 · Live preview</b><span>a server thread, a reload script, ETag</span></div></div>
+    <div class="lane three"><div class="lane-name">Run · contain<small>what it wrote</small></div>
+      <div class="box db"><b>3 · Background</b><span>a task id, a log file, kill at the end</span></div>
+      <div class="box"><b>4 · Sandbox</b><span>OS limits, a clean env, a wall clock</span></div>
+      <div class="box llm"><b>5 · Code mode</b><span>a sixth of the text, and the right numbers</span></div></div>
+    <p class="note"><b>The loop never changed.</b> New tools, and a sandbox under the one that runs code. Process limits are a start; files and network need bubblewrap or a VM.</p>`,
+  checklist: () => `<header class="hd"><span class="lbl">You ship · Week 10</span><h2>mycode shows its work, and contains it</h2></header>
+    <ul class="check">${CHECKLIST.map((c) => `<li>${c}</li>`).join("")}</ul>
+    <p class="note"><b>Stretch:</b> run the sandbox under bubblewrap (no network, read-only home) · version artifacts with a gallery · move a slow command to the background mid-run.</p>`,
+  end: () => `<div class="mid end-body"><img src="logo.png" alt=""><h2>Questions?</h2>
+    <p>Next week: evals, tracing and reliability. mycode does a lot now. Can you trust it? Trace every call, and prove a change made it better.</p></div>`,
+};
+
+const stage = document.getElementById("stage");
+const INK = new Set(["statement", "section", "end"]);
+SLIDES.forEach((s, i) => {
+  const a = document.createElement("article");
+  a.className = `slide s-${s.t}${INK.has(s.t) ? " ink" : ""}`;
+  a.innerHTML = RENDER[s.t](s) + (s.t === "title" ? "" :
+    `<footer class="sfoot"><span class="brand"><img src="logo-mark.png" alt="">Pouria Jahandideh · Week 10 · Artifacts, Preview &amp; Sandbox</span><span>${String(i + 1).padStart(2, "0")} / ${SLIDES.length}</span></footer>`);
+  stage.append(a);
+});
+
+// ------------------------------------------------------------------ navigation
+const slides = [...document.querySelectorAll(".slide")];
+const N = slides.length;
+let cur = 0;
+const fromHash = () => { const n = parseInt(location.hash.slice(1), 10); return Number.isFinite(n) ? Math.min(Math.max(n - 1, 0), N - 1) : 0; };
+function show(i) {
+  cur = Math.min(Math.max(i, 0), N - 1);
+  slides.forEach((s, j) => s.classList.toggle("on", j === cur));
+  document.getElementById("counter").textContent = `${cur + 1} / ${N}`;
+  document.getElementById("bar").style.width = `${((cur + 1) / N) * 100}%`;
+  history.replaceState(null, "", `#${cur + 1}`);
+}
+function fit() { document.documentElement.style.setProperty("--s", Math.min(innerWidth / 1280, (innerHeight - 52) / 720)); }
+function full() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+document.addEventListener("keydown", (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (["ArrowRight", "PageDown", " ", "l"].includes(k)) show(cur + 1);
+  else if (["ArrowLeft", "PageUp", "h"].includes(k)) show(cur - 1);
+  else if (k === "Home") show(0);
+  else if (k === "End") show(N - 1);
+  else if (k === "f" || k === "F") full();
+  else return;
+  e.preventDefault();
+});
+document.querySelectorAll("[data-go]").forEach((b) => b.onclick = () => {
+  const go = b.dataset.go;
+  if (go === "next") show(cur + 1); else if (go === "prev") show(cur - 1); else if (go === "full") full(); else window.print();
+});
+addEventListener("resize", fit);
+addEventListener("hashchange", () => show(fromHash()));
+fit();
+show(fromHash());
+</script>
+</body>
+</html>
